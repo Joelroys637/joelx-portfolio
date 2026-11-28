@@ -10,6 +10,7 @@ const categories = [
   "Data & AI"
 ];
 
+const deepseekArticle = require('./article-deepseek-r1');
 const reaGuideArticle = require('./article-rea-guide');
 const ragDeploymentArticle = require('./article-rag-deployment');
 const microsoftLayoffsArticle = require('./article-microsoft-layoffs');
@@ -20,6 +21,7 @@ const batch3 = require('./articles-21-30');
 const batch4 = require('./articles-31-40');
 
 const blogs = [
+  deepseekArticle,
   reaGuideArticle,
   ragDeploymentArticle,
   microsoftLayoffsArticle,
