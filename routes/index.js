@@ -28,6 +28,10 @@ router.get('/tools', pageController.renderTools);
 router.get('/products', pageController.renderTools);
 router.get('/tools.html', pageController.renderTools);
 
+router.get('/internship', pageController.renderInternship);
+router.get('/internships', pageController.renderInternship);
+router.get('/internship.html', pageController.renderInternship);
+
 router.get('/contact', pageController.renderContact);
 router.get('/contact-us', pageController.renderContact);
 router.get('/contact.html', pageController.renderContact);

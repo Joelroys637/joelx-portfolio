@@ -428,6 +428,90 @@ exports.renderDisclaimer = (req, res) => {
   res.render('pages/disclaimer', { seo });
 };
 
+exports.renderInternship = (req, res) => {
+  const seo = {
+    title: "Free Remote Internship in Web, Mobile & Desktop Dev | JoelX Orbit",
+    description: "Apply for a 100% free remote internship available online at JoelX Orbit. Build real-world projects from home in Web Development (Node.js, Firebase, Vercel, MongoDB), Mobile App Development (Flutter, Firebase, Node.js), and Desktop Application (VB.NET, SQLite).",
+    keywords: "free remote internship, remote software development internship, free online internship with project, work from home coding internship, free web development internship Node.js MongoDB Firebase Vercel, remote Flutter mobile app internship, VB.NET SQLite remote internship, JoelX Orbit remote internship",
+    canonicalUrl: `${BASE_URL}/internship`,
+    ogType: "website",
+    ogImage: `${BASE_URL}/joelx.png`,
+    structuredData: [
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOccupationalProgram",
+        "name": "JoelX Orbit Free Remote Software Development Internship",
+        "description": "100% free remote project-based software engineering internship available online across Web Development, Mobile App Development, and Desktop Applications.",
+        "educationalProgramMode": "remote",
+        "programType": "Free Remote Internship",
+        "provider": {
+          "@type": "Organization",
+          "name": "JoelX Orbit",
+          "url": `${BASE_URL}/`
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR",
+          "category": "Free Remote Internship"
+        },
+        "occupationalCategory": [
+          "Remote Web Development (Node.js, Firebase, Vercel, MongoDB)",
+          "Remote Mobile App Development (Flutter, Firebase, Node.js)",
+          "Remote Desktop Application (VB.NET, SQLite)"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the JoelX Orbit free internship available in remote mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The JoelX Orbit internship program is 100% remote and online. Students and aspiring developers can apply from anywhere, complete the online technical test remotely, and build their assigned real-world project from home."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this remote software development internship completely free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. There are zero registration, training, or project fees across all three tracks: Web Development, Mobile App Development, and Desktop Application."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the selection process for the free remote internship?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our 4-step remote selection process includes: Step 1 Application Submit with your PDF resume, Step 2 Resume Shortlist, Step 3 Technical Online Test, and Step 4 Official Offer Letter of Internship with your assigned project."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which tech stacks are covered in the remote internship domains?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We offer three remote tracks: Web Development (Node.js, Firebase, Vercel, MongoDB), Mobile App Development (Flutter, Firebase, Backend Setup Node.js), and Desktop Application (VB.NET, SQLite)."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
+          { "@type": "ListItem", "position": 2, "name": "Free Remote Internship", "item": `${BASE_URL}/internship` }
+        ]
+      }
+    ]
+  };
+  res.render('pages/internship', { seo });
+};
+
 exports.renderAdsTxt = (req, res) => {
   const adsContent = "google.com, pub-5342182227761563, DIRECT, f08c47fec0942fa0\n";
   res.header('Content-Type', 'text/plain; charset=utf-8');
@@ -440,6 +524,7 @@ exports.renderSitemap = (req, res) => {
     '/about',
     '/services',
     '/tools',
+    '/internship',
     '/contact',
     '/quote',
     '/gallery',
@@ -455,11 +540,13 @@ exports.renderSitemap = (req, res) => {
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 
   staticRoutes.forEach(r => {
+    const changefreq = (r === '' || r === '/internship' || r === '/blog') ? 'daily' : 'weekly';
+    const priority = r === '' ? '1.0' : (r === '/internship' || r === '/blog' ? '0.9' : '0.8');
     xml += '  <url>\n';
     xml += `    <loc>${BASE_URL}${r}</loc>\n`;
     xml += `    <lastmod>${now}</lastmod>\n`;
-    xml += '    <changefreq>' + (r === '' ? 'daily' : 'weekly') + '</changefreq>\n';
-    xml += '    <priority>' + (r === '' ? '1.0' : '0.8') + '</priority>\n';
+    xml += `    <changefreq>${changefreq}</changefreq>\n`;
+    xml += `    <priority>${priority}</priority>\n`;
     xml += '  </url>\n';
   });
 

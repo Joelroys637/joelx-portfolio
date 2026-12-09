@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+  <%- include('../partials/head') %>
+  <style>
+    .domain-card {
+      background: #131313;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .domain-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(249, 197, 145, 0.35);
+      box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.75);
+    }
+    .domain-card.selected {
+      border-color: #f9c591;
+      box-shadow: 0 0 0 1px rgba(249, 197, 145, 0.35), 0 18px 40px -16px rgba(249, 197, 145, 0.16);
+      background: linear-gradient(180deg, rgba(249, 197, 145, 0.06) 0%, #131313 100%);
+    }
+    .premium-field {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background-color: #0e0e0e;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .premium-field:focus {
+      outline: none;
+      border-color: #f9c591;
+      box-shadow: 0 0 0 1px rgba(249, 197, 145, 0.45);
+    }
+    select.premium-field {
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      padding-right: 2.25rem;
+    }
+  </style>
+</head>
+
+<body class="bg-[#0e0e0e] text-white font-body selection:bg-primary/30 selection:text-primary overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+  <%- include('../partials/header') %>
+
+  <main class="pt-24 sm:pt-28 pb-20 sm:pb-24 px-4 sm:px-6 max-w-6xl mx-auto w-full flex-grow overflow-x-hidden">
+
+    <!-- Minimal Editorial Hero -->
+    <section class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
+      <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#f9c591] text-[11px] font-label uppercase tracking-[0.18em] font-semibold">
+        100% Free Remote Internship &bull; Work Online
+      </div>
+
+      <h1 class="font-headline italic text-3xl sm:text-5xl text-white tracking-tight leading-tight">
+        Free Remote Internship. <span class="text-[#f9c591] not-italic font-bold">Real Projects.</span>
+      </h1>
+
+      <p class="text-gray-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto font-body text-center">
+        Available 100% remotely from anywhere. Build real-world software projects online at zero cost across Web, Mobile, or Desktop engineering.
+      </p>
+    </section>
+
+    <!-- 4-Step Selection Process (Above Internship Tracks) -->
+    <section class="mb-14 sm:mb-20" aria-labelledby="selection-process-heading">
+      <div class="mb-6 sm:mb-8 text-center sm:text-left">
+        <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-[#f9c591]">Selection Process</span>
+        <h2 id="selection-process-heading" class="font-headline italic text-2xl sm:text-3xl text-white mt-1">
+          Four Steps to <span class="text-[#f9c591]">Your Offer</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-[#131313] border border-white/10 min-w-0">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-[#f9c591] mb-2">Step 01</div>
+          <h3 class="font-headline text-lg font-bold text-white mb-1">Application Submit</h3>
+          <p class="text-xs text-gray-400 leading-relaxed text-left">
+            Choose a domain below, click Apply, and upload your PDF resume.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#131313] border border-white/10 min-w-0">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-[#f9c591] mb-2">Step 02</div>
+          <h3 class="font-headline text-lg font-bold text-white mb-1">Resume Shortlist</h3>
+          <p class="text-xs text-gray-400 leading-relaxed text-left">
+            Mentors review your skills, education, and resume profile.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#131313] border border-white/10 min-w-0">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-[#f9c591] mb-2">Step 03</div>
+          <h3 class="font-headline text-lg font-bold text-white mb-1">Technical Online Test</h3>
+          <p class="text-xs text-gray-400 leading-relaxed text-left">
+            Shortlisted candidates complete a track-specific online assessment.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#131313] border border-white/10 min-w-0">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-emerald-400 mb-2">Step 04</div>
+          <h3 class="font-headline text-lg font-bold text-white mb-1">Offer Letter of Internship</h3>
+          <p class="text-xs text-gray-400 leading-relaxed text-left">
+            Qualified applicants receive an Offer Letter and their live project.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Available Internship Domains -->
+    <section class="mb-14 sm:mb-20" aria-labelledby="domains-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 sm:mb-8">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-[#f9c591]">Open Tracks</span>
+          <h2 id="domains-heading" class="font-headline italic text-2xl sm:text-3xl text-white mt-1">
+            Internship <span class="text-[#f9c591]">Domains</span>
+          </h2>
+        </div>
+        <p class="text-xs text-gray-400 text-left sm:text-right">
+          100% remote, zero-fee tracks with a real-world project assigned.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+
+        <!-- Track 1: Web Development -->
+        <article
+          id="card-web"
+          data-domain="Web Development (Node.js, Firebase, Vercel, MongoDB)"
+          class="domain-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between min-w-0"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4 pb-4 border-b border-white/5">
+              <span class="text-xs font-mono text-gray-500">01</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-label font-semibold">
+                Free &bull; Project Included
+              </span>
+            </div>
+
+            <h3 class="font-headline text-2xl font-bold text-white mb-2">Web Development</h3>
+            <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-5 text-left">
+              Build production APIs, cloud databases, and full-stack web apps deployed cleanly to the cloud.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-[#f9c591]">Node.js</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-gray-200">Firebase</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-gray-200">Vercel</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-gray-200">MongoDB</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="openApplyForm('Web Development (Node.js, Firebase, Vercel, MongoDB)')"
+            class="w-full py-3 px-4 rounded-xl bg-[#f9c591] hover:bg-[#c99668] text-[#0e0e0e] font-label font-bold text-sm transition-colors"
+          >
+            Apply Now
+          </button>
+        </article>
+
+        <!-- Track 2: Mobile App Development -->
+        <article
+          id="card-mobile"
+          data-domain="Mobile App Development (Flutter, Firebase, Backend Setup Node.js)"
+          class="domain-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between min-w-0"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4 pb-4 border-b border-white/5">
+              <span class="text-xs font-mono text-gray-500">02</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-label font-semibold">
+                Free &bull; Project Included
+              </span>
+            </div>
+
+            <h3 class="font-headline text-2xl font-bold text-white mb-2">Mobile App Development</h3>
+            <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-5 text-left">
+              Create cross-platform mobile apps integrated with Firebase services and a custom Node.js backend.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-[#f9c591]">Flutter</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-gray-200">Firebase</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-gray-200">Backend Setup (Node.js)</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="openApplyForm('Mobile App Development (Flutter, Firebase, Backend Setup Node.js)')"
+            class="w-full py-3 px-4 rounded-xl bg-white/[0.08] hover:bg-[#f9c591] text-white hover:text-[#0e0e0e] border border-white/10 font-label font-bold text-sm transition-colors"
+          >
+            Apply Now
+          </button>
+        </article>
+
+        <!-- Track 3: Desktop Application -->
+        <article
+          id="card-desktop"
+          data-domain="Desktop Application (VB.NET, SQLite)"
+          class="domain-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between min-w-0"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4 pb-4 border-b border-white/5">
+              <span class="text-xs font-mono text-gray-500">03</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-label font-semibold">
+                Free &bull; Project Included
+              </span>
+            </div>
+
+            <h3 class="font-headline text-2xl font-bold text-white mb-2">Desktop Application</h3>
+            <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-5 text-left">
+              Build reliable offline-first Windows desktop applications backed by local SQLite databases.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-[#f9c591]">VB.NET</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-gray-200">SQLite</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="openApplyForm('Desktop Application (VB.NET, SQLite)')"
+            class="w-full py-3 px-4 rounded-xl bg-white/[0.08] hover:bg-[#f9c591] text-white hover:text-[#0e0e0e] border border-white/10 font-label font-bold text-sm transition-colors"
+          >
+            Apply Now
+          </button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Application Form Section (Hidden until an Apply button is clicked) -->
+    <section id="apply-section" class="hidden max-w-2xl mx-auto w-full min-w-0">
+      <div class="bg-[#131313] border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl w-full min-w-0 overflow-hidden">
+
+        <div class="flex items-start justify-between gap-3 pb-5 mb-6 border-b border-white/10">
+          <div class="min-w-0">
+            <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-[#f9c591]">Application Form</span>
+            <h2 class="font-headline italic text-2xl sm:text-3xl text-white mt-1">
+              Apply for <span class="text-[#f9c591]">Internship</span>
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="closeApplyForm()"
+            aria-label="Close application form"
+            class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-label text-gray-300 hover:text-white transition-colors shrink-0"
+          >
+            Close
+          </button>
+        </div>
+
+        <!-- Application Form -->
+        <form id="internship-application-form" class="space-y-4 sm:space-y-5 min-w-0">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Full Name -->
+            <div class="min-w-0">
+              <label for="intern-fullName" class="block text-xs font-label font-semibold text-gray-300 mb-1.5">
+                Full Name <span class="text-rose-400">*</span>
+              </label>
+              <input
+                type="text"
+                id="intern-fullName"
+                name="fullName"
+                required
+                placeholder="e.g., Arjun Kumar"
+                class="premium-field text-base sm:text-sm placeholder-gray-500"
+              />
+            </div>
+
+            <!-- Internship Domain -->
+            <div class="min-w-0">
+              <label for="intern-domain" class="block text-xs font-label font-semibold text-gray-300 mb-1.5">
+                Internship Domain <span class="text-rose-400">*</span>
+              </label>
+              <select
+                id="intern-domain"
+                name="domain"
+                required
+                onchange="syncSelectedCardFromDropdown(this.value)"
+                class="premium-field text-base sm:text-sm"
+              >
+                <option value="Web Development (Node.js, Firebase, Vercel, MongoDB)">Web Dev (Node.js, Firebase, Vercel, MongoDB)</option>
+                <option value="Mobile App Development (Flutter, Firebase, Backend Setup Node.js)">Mobile App (Flutter, Firebase, Node.js)</option>
+                <option value="Desktop Application (VB.NET, SQLite)">Desktop App (VB.NET, SQLite)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Education -->
+            <div class="min-w-0">
+              <label for="intern-education" class="block text-xs font-label font-semibold text-gray-300 mb-1.5">
+                Education <span class="text-rose-400">*</span>
+              </label>
+              <input
+                type="text"
+                id="intern-education"
+                name="education"
+                required
+                placeholder="e.g., B.E. CSE / BCA / MCA"
+                class="premium-field text-base sm:text-sm placeholder-gray-500"
+              />
+            </div>
+
+            <!-- Gender -->
+            <div class="min-w-0">
+              <label for="intern-gender" class="block text-xs font-label font-semibold text-gray-300 mb-1.5">
+                Gender <span class="text-rose-400">*</span>
+              </label>
+              <select
+                id="intern-gender"
+                name="gender"
+                required
+                class="premium-field text-base sm:text-sm"
+              >
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Non-Binary">Non-Binary</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="min-w-0">
+            <label for="intern-skills" class="block text-xs font-label font-semibold text-gray-300 mb-1.5">
+              Skills <span class="text-rose-400">*</span>
+            </label>
+            <textarea
+              id="intern-skills"
+              name="skills"
+              rows="2"
+              required
+              placeholder="e.g., JavaScript, Node.js, Flutter, VB.NET, SQL"
+              class="premium-field text-base sm:text-sm placeholder-gray-500"
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Mail ID -->
+            <div class="min-w-0">
+              <label for="intern-email" class="block text-xs font-label font-semibold text-gray-300 mb-1.5">
+                Mail ID <span class="text-rose-400">*</span>
+              </label>
+              <input
+                type="email"
+                id="intern-email"
+                name="email"
+                required
+                placeholder="you@example.com"
+                class="premium-field text-base sm:text-sm placeholder-gray-500"
+              />
+            </div>
+
+            <!-- Contact Number -->
+            <div class="min-w-0">
+              <label for="intern-contactNumber" class="block text-xs font-label font-semibold text-gray-300 mb-1.5">
+                Contact Number <span class="text-rose-400">*</span>
+              </label>
+              <input
+                type="tel"
+                id="intern-contactNumber"
+                name="contactNumber"
+                required
+                placeholder="+91 98765 43210"
+                class="premium-field text-base sm:text-sm placeholder-gray-500"
+              />
+            </div>
+          </div>
+
+          <!-- Resume Upload (PDF Only) -->
+          <div class="min-w-0">
+            <label for="intern-resume" class="block text-xs font-label font-semibold text-gray-300 mb-1.5">
+              Resume (PDF Only, Max 3 MB) <span class="text-rose-400">*</span>
+            </label>
+            <label
+              for="intern-resume"
+              id="resume-dropzone"
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full px-4 py-3.5 rounded-xl bg-[#0e0e0e] border border-dashed border-white/20 hover:border-[#f9c591]/60 cursor-pointer transition-colors"
+            >
+              <div class="min-w-0 text-left">
+                <span id="resume-file-label" class="block text-sm font-medium text-gray-200 truncate">
+                  Choose Resume PDF
+                </span>
+                <span id="resume-file-meta" class="block text-xs text-gray-500 mt-0.5">
+                  .pdf up to 3 MB
+                </span>
+              </div>
+              <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-label font-semibold text-[#f9c591] shrink-0 self-start sm:self-center">
+                Browse PDF
+              </span>
+              <input
+                type="file"
+                id="intern-resume"
+                name="resume"
+                accept=".pdf,application/pdf"
+                required
+                class="sr-only"
+              />
+            </label>
+          </div>
+
+          <!-- Error Banner -->
+          <div id="intern-error-msg" class="hidden p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm"></div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            id="intern-submit-btn"
+            class="w-full py-3.5 rounded-xl bg-[#f9c591] hover:bg-[#c99668] text-[#0e0e0e] font-label font-bold text-sm sm:text-base tracking-wide transition-colors"
+          >
+            Submit Application
+          </button>
+        </form>
+
+        <!-- Post-Submission Summary Card (Shown Once Submitted) -->
+        <div id="internship-summary-card" class="hidden space-y-5">
+          <div class="p-4 sm:p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+            <h3 class="text-base sm:text-lg font-bold text-white">Application Submitted</h3>
+            <p id="summary-email-notice" class="text-xs sm:text-sm text-emerald-300 mt-1 text-left">
+              A confirmation email with your details and attached Resume PDF has been sent to your Mail ID.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#0e0e0e] border border-white/10 overflow-hidden">
+            <div class="px-4 sm:px-5 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#f9c591] font-bold">Submitted Details</span>
+              <span id="summary-ref-id" class="text-xs font-mono text-gray-400"></span>
+            </div>
+            <div class="divide-y divide-white/5 text-xs sm:text-sm">
+              <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <span class="text-gray-400 shrink-0">Full Name</span>
+                <span id="sum-fullName" class="font-semibold text-white break-words sm:text-right"></span>
+              </div>
+              <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <span class="text-gray-400 shrink-0">Internship Domain</span>
+                <span id="sum-domain" class="font-semibold text-[#f9c591] break-words sm:text-right"></span>
+              </div>
+              <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <span class="text-gray-400 shrink-0">Program Fee</span>
+                <span class="font-semibold text-emerald-400 sm:text-right">Free (Project Included)</span>
+              </div>
+              <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <span class="text-gray-400 shrink-0">Education</span>
+                <span id="sum-education" class="font-semibold text-white break-words sm:text-right"></span>
+              </div>
+              <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <span class="text-gray-400 shrink-0">Skills</span>
+                <span id="sum-skills" class="font-semibold text-white break-words sm:text-right"></span>
+              </div>
+              <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <span class="text-gray-400 shrink-0">Gender</span>
+                <span id="sum-gender" class="font-semibold text-white sm:text-right"></span>
+              </div>
+              <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <span class="text-gray-400 shrink-0">Mail ID</span>
+                <span id="sum-email" class="font-semibold text-white break-all sm:text-right"></span>
+              </div>
+              <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <span class="text-gray-400 shrink-0">Contact Number</span>
+                <span id="sum-contactNumber" class="font-semibold text-white sm:text-right"></span>
+              </div>
+              <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <span class="text-gray-400 shrink-0">Resume PDF</span>
+                <span id="sum-resume" class="font-mono text-[#f9c591] break-all sm:text-right"></span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="resetInternshipForm()"
+            class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 font-label font-semibold text-sm transition-colors"
+          >
+            Submit Another Application
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Remote Internship FAQ (Matches FAQPage JSON-LD SEO Schema) -->
+    <section class="mt-16 sm:mt-20 pt-12 border-t border-white/10 max-w-4xl mx-auto" aria-labelledby="internship-faq-heading">
+      <div class="mb-6 sm:mb-8">
+        <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-[#f9c591]">Remote Program Details</span>
+        <h2 id="internship-faq-heading" class="font-headline italic text-2xl sm:text-3xl text-white mt-1">
+          Frequently Asked <span class="text-[#f9c591]">Questions</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-[#131313] border border-white/10 min-w-0">
+          <h3 class="text-sm font-bold text-white mb-1.5">Is this free internship available in remote mode?</h3>
+          <p class="text-xs text-gray-400 leading-relaxed text-left">
+            Yes. The JoelX Orbit free remote internship is conducted 100% online, allowing students and freshers to apply from anywhere and build real software projects from home.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#131313] border border-white/10 min-w-0">
+          <h3 class="text-sm font-bold text-white mb-1.5">Is there any fee for the remote internship or project?</h3>
+          <p class="text-xs text-gray-400 leading-relaxed text-left">
+            No. This is a completely free internship with zero registration, training, or project fees across Web, Mobile, and Desktop domains.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#131313] border border-white/10 min-w-0">
+          <h3 class="text-sm font-bold text-white mb-1.5">What is the selection process?</h3>
+          <p class="text-xs text-gray-400 leading-relaxed text-left">
+            Applicants follow four steps online: Application Submit with resume PDF, Resume Shortlist, Technical Online Test, and official Offer Letter of Internship.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#131313] border border-white/10 min-w-0">
+          <h3 class="text-sm font-bold text-white mb-1.5">Which remote tracks can I choose?</h3>
+          <p class="text-xs text-gray-400 leading-relaxed text-left">
+            Choose Web Development (Node.js, Firebase, Vercel, MongoDB), Mobile App Development (Flutter, Firebase, Backend Setup Node.js), or Desktop Application (VB.NET, SQLite).
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <%- include('../partials/footer') %>
+  <%- include('../partials/modal') %>
+
+  <script>
+    const applySection = document.getElementById('apply-section');
+    const domainCards = document.querySelectorAll('.domain-card');
+    const domainSelect = document.getElementById('intern-domain');
+    const resumeInput = document.getElementById('intern-resume');
+    const resumeFileLabel = document.getElementById('resume-file-label');
+    const resumeFileMeta = document.getElementById('resume-file-meta');
+    const form = document.getElementById('internship-application-form');
+    const submitBtn = document.getElementById('intern-submit-btn');
+    const errorBox = document.getElementById('intern-error-msg');
+    const summaryCard = document.getElementById('internship-summary-card');
+
+    function updateDomainVisuals(domainValue) {
+      if (domainSelect) domainSelect.value = domainValue;
+      domainCards.forEach((card) => {
+        if (card.dataset.domain === domainValue) {
+          card.classList.add('selected');
+        } else {
+          card.classList.remove('selected');
+        }
+      });
+    }
+
+    function openApplyForm(domainValue) {
+      updateDomainVisuals(domainValue);
+      if (summaryCard && !summaryCard.classList.contains('hidden')) {
+        summaryCard.classList.add('hidden');
+      }
+      if (form) form.classList.remove('hidden');
+      if (errorBox) errorBox.classList.add('hidden');
+      if (applySection) {
+        applySection.classList.remove('hidden');
+        applySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const nameField = document.getElementById('intern-fullName');
+      if (nameField) setTimeout(() => nameField.focus(), 350);
+    }
+
+    function closeApplyForm() {
+      if (applySection) applySection.classList.add('hidden');
+      domainCards.forEach((card) => card.classList.remove('selected'));
+    }
+
+    function syncSelectedCardFromDropdown(domainValue) {
+      updateDomainVisuals(domainValue);
+    }
+
+    if (resumeInput) {
+      resumeInput.addEventListener('change', () => {
+        const file = resumeInput.files && resumeInput.files[0];
+        errorBox.classList.add('hidden');
+        if (!file) {
+          resumeFileLabel.textContent = 'Choose Resume PDF';
+          resumeFileMeta.textContent = '.pdf up to 3 MB';
+          return;
+        }
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isPdf) {
+          resumeInput.value = '';
+          resumeFileLabel.textContent = 'Invalid file selected';
+          resumeFileMeta.textContent = 'Please select a .pdf document';
+          showError('Only PDF files (.pdf) are accepted for your Resume.');
+          return;
+        }
+        if (file.size > 3 * 1024 * 1024) {
+          resumeInput.value = '';
+          resumeFileLabel.textContent = 'File too large';
+          resumeFileMeta.textContent = 'Maximum allowed size is 3 MB';
+          showError('Resume PDF must be 3 MB or smaller.');
+          return;
+        }
+        const sizeKb = Math.max(1, Math.round(file.size / 1024));
+        resumeFileLabel.textContent = file.name;
+        resumeFileMeta.textContent = `PDF Ready (${sizeKb} KB)`;
+      });
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove('hidden');
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Failed to read the PDF file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBox.classList.add('hidden');
+
+        const file = resumeInput.files && resumeInput.files[0];
+        if (!file) {
+          showError('Please upload your Resume in PDF format.');
+          return;
+        }
+
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting Application...';
+
+        try {
+          const dataUrl = await readFileAsBase64(file);
+          const payload = {
+            fullName: document.getElementById('intern-fullName').value.trim(),
+            domain: document.getElementById('intern-domain').value,
+            education: document.getElementById('intern-education').value.trim(),
+            gender: document.getElementById('intern-gender').value,
+            skills: document.getElementById('intern-skills').value.trim(),
+            email: document.getElementById('intern-email').value.trim(),
+            contactNumber: document.getElementById('intern-contactNumber').value.trim(),
+            resumeFileName: file.name,
+            resumeBase64: dataUrl
+          };
+
+          const response = await fetch('/api/internships/apply', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+          if (!response.ok || !result.success) {
+            throw new Error(result.error || 'Failed to submit internship application.');
+          }
+
+          const appData = result.application || payload;
+          document.getElementById('summary-ref-id').textContent = result.id ? `Ref: ${result.id}` : '';
+          document.getElementById('sum-fullName').textContent = appData.fullName;
+          document.getElementById('sum-domain').textContent = appData.domain;
+          document.getElementById('sum-education').textContent = appData.education;
+          document.getElementById('sum-skills').textContent = appData.skills;
+          document.getElementById('sum-gender').textContent = appData.gender;
+          document.getElementById('sum-email').textContent = appData.email;
+          document.getElementById('sum-contactNumber').textContent = appData.contactNumber;
+          document.getElementById('sum-resume').textContent = appData.resumeFileName;
+
+          const noticeEl = document.getElementById('summary-email-notice');
+          if (result.emailSent) {
+            noticeEl.textContent = `A confirmation email containing all your submitted details and your attached Resume PDF (${appData.resumeFileName}) has been sent to ${appData.email}.`;
+          } else {
+            noticeEl.textContent = `Your application has been recorded (Ref: ${result.id}). Automatic email delivery could not be completed at this moment, so please keep a screenshot of your summary below.`;
+          }
+
+          form.classList.add('hidden');
+          summaryCard.classList.remove('hidden');
+          summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (err) {
+          showError(err.message || 'An unexpected error occurred while submitting.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      });
+    }
+
+    function resetInternshipForm() {
+      form.reset();
+      resumeFileLabel.textContent = 'Choose Resume PDF';
+      resumeFileMeta.textContent = '.pdf up to 3 MB';
+      updateDomainVisuals('Web Development (Node.js, Firebase, Vercel, MongoDB)');
+      summaryCard.classList.add('hidden');
+      form.classList.remove('hidden');
+    }
+  </script>
+</body>
+
+</html>

@@ -40,8 +40,8 @@ try {
 const app = express();
 const port = process.env.PORT || 3000;
 
-// Middleware to parse JSON bodies
-app.use(express.json());
+// Middleware to parse JSON bodies (sized to allow base64 PDF resume uploads)
+app.use(express.json({ limit: '8mb' }));
 
 // Serve static files from the 'public' directory
 app.use(express.static(path.join(__dirname, 'public')));

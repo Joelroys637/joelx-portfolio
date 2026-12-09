@@ -9,6 +9,7 @@ const routesToTest = [
   { path: '/about', expectedStatus: 200, checkContent: 'About JoelX Orbit' },
   { path: '/services', expectedStatus: 200, checkContent: 'Web &amp; Mobile' },
   { path: '/tools', expectedStatus: 200, checkContent: 'Live QR Code Generator' },
+  { path: '/internship', expectedStatus: 200, checkContent: 'Free Remote Internship' },
   { path: '/contact', expectedStatus: 200, checkContent: 'Direct Communication' },
   { path: '/quote', expectedStatus: 200, checkContent: 'Start Your' },
   { path: '/gallery', expectedStatus: 200, checkContent: 'Project' },
