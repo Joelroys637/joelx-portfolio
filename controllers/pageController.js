@@ -4,6 +4,16 @@ const { blogs, categories } = require('../data/blogs');
 
 const BASE_URL = 'https://www.joelxorbit.in';
 
+function toIsoDate(dateStr) {
+  if (!dateStr) return new Date().toISOString().split('T')[0];
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  const year = parsed.getFullYear();
+  const month = String(parsed.getMonth() + 1).padStart(2, '0');
+  const day = String(parsed.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 exports.renderHome = (req, res) => {
   const seo = {
     title: "JoelX Orbit | Web Development, Mobile Apps & Technical Software Solutions",
@@ -223,14 +233,46 @@ exports.renderBlog = (req, res) => {
     }
   }
 
+  const leadPost = blogs.find(b => b.featured) || blogs[0];
+  const topKeywords = leadPost && Array.isArray(leadPost.tags) ? leadPost.tags.slice(0, 5).join(', ') : '';
+  const topPostsList = blogs.slice(0, 5).map((post, idx) => ({
+    "@type": "ListItem",
+    "position": idx + 1,
+    "url": `${BASE_URL}/blog/${post.slug}`,
+    "name": post.title
+  }));
+
   const seo = {
-    title: "IT Blog & Technical Tutorials | JoelX Orbit - Practical Software Engineering",
-    description: "Original, in-depth technical tutorials covering ASP.NET Core MVC, Python QR tools, Flutter mobile architecture, WebRTC video streaming, Node.js Firebase, and Cloud Platform Engineering by JoelX Orbit.",
-    keywords: "IT blog, ASP.NET Core CRUD, Python QR code, Flutter welcome screen, WebRTC video calling, Firebase Firestore, technical tutorials, software architecture",
+    title: leadPost
+      ? `${leadPost.title} & IT Tech Blog | JoelX Orbit`
+      : "IT Blog & Technical Tutorials | JoelX Orbit - Practical Software Engineering",
+    description: leadPost
+      ? `Featured Tech News: ${leadPost.title}. Plus practical engineering guides on Agentic AI, Cybersecurity, ASP.NET Core, Python, Flutter, WebRTC, and Cloud Architecture by JoelX Orbit.`
+      : "Original, in-depth technical tutorials covering ASP.NET Core MVC, Python QR tools, Flutter mobile architecture, WebRTC video streaming, Node.js Firebase, and Cloud Platform Engineering by JoelX Orbit.",
+    keywords: `${topKeywords ? topKeywords + ', ' : ''}IT blog, tech news 2026, cybersecurity, AI engineering, ASP.NET Core CRUD, Python QR code, Flutter, WebRTC, technical tutorials, software architecture`,
     canonicalUrl: `${BASE_URL}/blog`,
     ogType: "website",
-    ogImage: `${BASE_URL}/joelx.png`,
+    ogImage: leadPost && leadPost.coverImage ? leadPost.coverImage : `${BASE_URL}/joelx.png`,
     structuredData: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "JoelX Orbit Tech Blog",
+        "url": `${BASE_URL}/blog`,
+        "description": "Breaking technology news, cybersecurity alerts, AI engineering guides, and full-stack software tutorials.",
+        "blogPost": leadPost ? {
+          "@type": "BlogPosting",
+          "headline": leadPost.title,
+          "url": `${BASE_URL}/blog/${leadPost.slug}`,
+          "datePublished": toIsoDate(leadPost.date)
+        } : undefined
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Latest Featured Tech Publications",
+        "itemListElement": topPostsList
+      },
       {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -261,6 +303,7 @@ exports.renderBlogPost = (req, res) => {
   }
 
   const postOgImage = post.coverImage.startsWith('http') ? post.coverImage : `${BASE_URL}${post.coverImage}`;
+  const isoDate = toIsoDate(post.date);
   const seo = {
     title: `${post.title} | JoelX Orbit Tech Blog`,
     description: post.excerpt,
@@ -276,11 +319,15 @@ exports.renderBlogPost = (req, res) => {
           "@type": "WebPage",
           "@id": `${BASE_URL}/blog/${post.slug}`
         },
+        "url": `${BASE_URL}/blog/${post.slug}`,
         "headline": post.title,
         "description": post.excerpt,
+        "articleSection": post.category,
+        "keywords": post.tags ? post.tags.join(', ') : undefined,
+        "isAccessibleForFree": true,
         "image": [postOgImage],
-        "datePublished": post.date,
-        "dateModified": post.date,
+        "datePublished": isoDate,
+        "dateModified": isoDate,
         "author": {
           "@type": "Person",
           "name": post.author ? post.author.name : "Leo Joel Roys",
@@ -416,12 +463,14 @@ exports.renderSitemap = (req, res) => {
     xml += '  </url>\n';
   });
 
-  blogs.forEach(post => {
+  blogs.forEach((post, index) => {
+    const priority = index === 0 ? '0.9' : (post.featured ? '0.8' : '0.7');
+    const changefreq = index === 0 ? 'weekly' : 'monthly';
     xml += '  <url>\n';
     xml += `    <loc>${BASE_URL}/blog/${post.slug}</loc>\n`;
     xml += `    <lastmod>${now}</lastmod>\n`;
-    xml += '    <changefreq>monthly</changefreq>\n';
-    xml += '    <priority>0.7</priority>\n';
+    xml += `    <changefreq>${changefreq}</changefreq>\n`;
+    xml += `    <priority>${priority}</priority>\n`;
     xml += '  </url>\n';
   });
 
