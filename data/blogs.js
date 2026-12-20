@@ -10,6 +10,7 @@ const categories = [
   "Data & AI"
 ];
 
+const rattleLanguageArticle = require('./article-rattle-language');
 const mcpSecurityArticle = require('./article-mcp-security-prompt-injection');
 const deepseekArticle = require('./article-deepseek-r1');
 const reaGuideArticle = require('./article-rea-guide');
@@ -22,6 +23,7 @@ const batch3 = require('./articles-21-30');
 const batch4 = require('./articles-31-40');
 
 const blogs = [
+  rattleLanguageArticle,
   mcpSecurityArticle,
   deepseekArticle,
   reaGuideArticle,
