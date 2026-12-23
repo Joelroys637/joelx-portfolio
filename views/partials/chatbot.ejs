@@ -1,36 +1,55 @@
 <!-- Chatbot Floating Button -->
-<div class="fixed bottom-6 left-12 z-[100]">
-  <button type="button" id="chatbot-toggle" aria-label="Open Chatbot" class="bg-gradient-to-br from-[#d2a373] to-[#e6bc98] p-[3px] w-16 h-16 rounded-full shadow-[0_0_20px_rgba(210,163,115,0.5)] hover:scale-110 transition-transform flex items-center justify-center animate-bounce">
+<div class="fixed bottom-6 left-5 sm:left-10 z-[100]">
+  <button type="button" id="chatbot-toggle" aria-label="Chat with Christy from JoelX Orbit" class="bg-gradient-to-br from-[#d2a373] to-[#e6bc98] p-[3px] w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-[0_0_20px_rgba(210,163,115,0.45)] hover:scale-110 transition-transform flex items-center justify-center">
     <div class="w-full h-full rounded-full overflow-hidden bg-[#111111]">
-      <img src="/chatbot-icon.jpg" alt="Chatbot" class="w-full h-full object-cover" />
+      <img src="/assert/chatboticon.png" alt="Christy - JoelX Orbit Assistant" class="w-full h-full object-cover" />
     </div>
   </button>
 </div>
 
-<!-- Chatbot Window -->
-<div id="chatbot-window" class="fixed bottom-24 left-6 md:left-12 w-[calc(100vw-3rem)] md:w-[420px] h-[600px] max-h-[calc(100vh-7rem)] bg-[#111111] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden z-[100] transition-all duration-300 origin-bottom-left scale-0 opacity-0 hidden font-body">
-  
+<!-- Chatbot Window (Full visual-viewport sheet on mobile, floating card on desktop) -->
+<div id="chatbot-window" class="fixed inset-0 sm:inset-auto sm:bottom-24 sm:left-10 w-full sm:w-[400px] h-[100dvh] sm:h-[540px] sm:max-h-[calc(100dvh-7rem)] bg-[#111111] border-0 sm:border sm:border-white/10 rounded-none sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden z-[120] transition-all duration-200 origin-bottom-left scale-0 opacity-0 hidden font-body">
+
   <!-- Header -->
-  <div class="bg-gradient-to-r from-[#d2a373] to-[#e6bc98] p-4 flex justify-between items-center text-[#0e0e0e]">
-    <div class="flex items-center gap-3">
-      <img src="/chatbot-icon.jpg" alt="Chatbot" class="w-8 h-8 rounded-full object-cover shadow-sm border border-black/10" />
-      <h4 class="font-headline font-bold italic text-lg">Joelx Assistant</h4>
+  <div class="bg-gradient-to-r from-[#d2a373] to-[#e6bc98] px-4 py-3.5 sm:p-4 flex justify-between items-center text-[#0e0e0e] shrink-0">
+    <div class="flex items-center gap-3 min-w-0">
+      <img src="/assert/chatboticon.png" alt="Christy" class="w-9 h-9 rounded-full object-cover shadow-sm border border-black/15 shrink-0" />
+      <div class="min-w-0">
+        <h4 class="font-headline font-bold italic text-lg leading-tight truncate">Christy</h4>
+        <div class="flex items-center gap-1.5 text-[11px] font-label font-semibold text-[#0e0e0e]/80">
+          <span class="w-2 h-2 rounded-full bg-emerald-700 inline-block shrink-0"></span>
+          <span class="truncate">JoelX Orbit Services</span>
+        </div>
+      </div>
     </div>
-    <button type="button" id="chatbot-close" class="hover:bg-black/10 rounded p-1 transition-colors flex items-center">
-      <span class="material-symbols-outlined text-sm">close</span>
+    <button type="button" id="chatbot-close" aria-label="Close Chatbot" class="hover:bg-black/10 rounded-lg p-2 transition-colors flex items-center shrink-0">
+      <span class="material-symbols-outlined text-lg sm:text-base">close</span>
     </button>
   </div>
 
   <!-- Chat History -->
-  <div id="chatbot-messages" class="flex-1 min-h-0 p-5 overflow-y-auto space-y-5 bg-[#131313] text-sm md:text-base custom-scrollbar">
+  <div id="chatbot-messages" class="flex-1 min-h-0 p-4 overflow-y-auto overscroll-contain space-y-4 bg-[#131313] text-sm custom-scrollbar">
     <!-- Messages injected here -->
   </div>
 
+  <!-- Quick Prompts (Single horizontally scrollable row on mobile so messages keep space when keyboard opens) -->
+  <div id="chatbot-quick-prompts" class="px-3 sm:px-4 py-2 bg-[#111111] border-t border-white/5 flex items-center gap-1.5 overflow-x-auto sm:flex-wrap shrink-0 no-scrollbar">
+    <button type="button" data-prompt="Introduce JoelX Orbit and your services" class="chatbot-chip shrink-0 text-[11px] font-label px-2.5 py-1 rounded-full bg-[#1a1a1a] hover:bg-[#d2a373]/20 border border-white/10 hover:border-[#d2a373]/50 text-gray-300 hover:text-[#f9c591] transition-colors whitespace-nowrap">
+      About Services
+    </button>
+    <button type="button" data-prompt="What web and mobile app services do you offer?" class="chatbot-chip shrink-0 text-[11px] font-label px-2.5 py-1 rounded-full bg-[#1a1a1a] hover:bg-[#d2a373]/20 border border-white/10 hover:border-[#d2a373]/50 text-gray-300 hover:text-[#f9c591] transition-colors whitespace-nowrap">
+      Web &amp; Mobile Apps
+    </button>
+    <button type="button" data-prompt="How can I start a project with JoelX Orbit?" class="chatbot-chip shrink-0 text-[11px] font-label px-2.5 py-1 rounded-full bg-[#1a1a1a] hover:bg-[#d2a373]/20 border border-white/10 hover:border-[#d2a373]/50 text-gray-300 hover:text-[#f9c591] transition-colors whitespace-nowrap">
+      Start a Project
+    </button>
+  </div>
+
   <!-- Input Area -->
-  <div class="p-3 border-t border-white/5 bg-[#111111]">
-    <form id="chatbot-form" class="flex gap-2">
-      <input type="text" id="chatbot-input" class="flex-1 bg-[#1a1a1a] border border-white/10 rounded-full px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-[#d2a373] focus:ring-1 focus:ring-[#d2a373] text-sm transition-colors" placeholder="Type your answer..." autocomplete="off">
-      <button type="submit" class="bg-[#d2a373] text-[#0e0e0e] w-10 h-10 shrink-0 rounded-full flex items-center justify-center hover:scale-105 transition-transform disabled:opacity-50">
+  <div class="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-white/5 bg-[#111111] shrink-0">
+    <form id="chatbot-form" class="flex items-center gap-2">
+      <input type="text" id="chatbot-input" class="flex-1 min-w-0 bg-[#1a1a1a] border border-white/10 rounded-full px-4 py-2.5 sm:py-2 text-white placeholder-gray-500 focus:outline-none focus:border-[#d2a373] focus:ring-1 focus:ring-[#d2a373] text-base sm:text-sm transition-colors" placeholder="Ask Christy about our services..." autocomplete="off">
+      <button type="submit" id="chatbot-send-btn" aria-label="Send Message" class="bg-[#d2a373] text-[#0e0e0e] w-10 h-10 shrink-0 rounded-full flex items-center justify-center hover:scale-105 transition-transform disabled:opacity-50">
         <span class="material-symbols-outlined text-sm">send</span>
       </button>
     </form>
@@ -51,164 +70,250 @@
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
 }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 </style>
 
 <script>
 (function() {
-    const toggleBtn = document.getElementById('chatbot-toggle');
-    const closeBtn = document.getElementById('chatbot-close');
-    const windowEl = document.getElementById('chatbot-window');
-    const messagesEl = document.getElementById('chatbot-messages');
-    const formEl = document.getElementById('chatbot-form');
-    const inputEl = document.getElementById('chatbot-input');
+  const toggleBtn = document.getElementById('chatbot-toggle');
+  const closeBtn = document.getElementById('chatbot-close');
+  const windowEl = document.getElementById('chatbot-window');
+  const messagesEl = document.getElementById('chatbot-messages');
+  const formEl = document.getElementById('chatbot-form');
+  const inputEl = document.getElementById('chatbot-input');
+  const sendBtn = document.getElementById('chatbot-send-btn');
+  const chips = document.querySelectorAll('.chatbot-chip');
 
-    if (!toggleBtn || !windowEl) return;
+  if (!toggleBtn || !windowEl || !messagesEl || !formEl || !inputEl) return;
 
-    let isOpen = false;
-    let hasStarted = false;
-    let chatState = 'START'; 
-    
-    const formData = {
-      package: 'Custom Quote (Chatbot)',
-      price: 'TBD',
-      name: '',
-      email: '',
-      phone: '',
-      orgType: '',
-      comment: ''
-    };
+  let isOpen = false;
+  let hasStarted = false;
+  let isSending = false;
+  const chatHistory = [];
 
-    function addBotMessage(text) {
-      const msgDiv = document.createElement('div');
-      msgDiv.className = 'flex items-end gap-2 max-w-[85%]';
-      msgDiv.innerHTML = `
-        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-sm overflow-hidden border border-white/10 bg-[#1a1a1a]">
-          <img src="/chatbot-icon.jpg" alt="Bot" class="w-full h-full object-cover" />
-        </div>
-        <div class="bg-[#1a1a1a] border border-white/5 rounded-2xl rounded-bl-sm p-3 text-gray-300 leading-relaxed shadow-sm">
-          ${text}
-        </div>
-      `;
-      messagesEl.appendChild(msgDiv);
+  function isMobileViewport() {
+    return window.innerWidth < 640;
+  }
+
+  function syncMobileViewportLayout() {
+    if (!isOpen) return;
+    if (isMobileViewport() && window.visualViewport) {
+      const vv = window.visualViewport;
+      windowEl.style.height = vv.height + 'px';
+      windowEl.style.top = vv.offsetTop + 'px';
+      windowEl.style.bottom = 'auto';
       messagesEl.scrollTop = messagesEl.scrollHeight;
+    } else {
+      windowEl.style.height = '';
+      windowEl.style.top = '';
+      windowEl.style.bottom = '';
     }
+  }
 
-    function addUserMessage(text) {
-      const msgDiv = document.createElement('div');
-      msgDiv.className = 'flex items-end gap-2 max-w-[85%] ml-auto justify-end';
-      msgDiv.innerHTML = `
-        <div class="bg-gradient-to-r from-[#2a2a2a] to-[#333333] border border-white/5 text-white rounded-2xl rounded-br-sm p-3 shadow-sm">
-          ${text}
-        </div>
-      `;
-      messagesEl.appendChild(msgDiv);
-      messagesEl.scrollTop = messagesEl.scrollHeight;
+  function resetMobileViewportLayout() {
+    windowEl.style.height = '';
+    windowEl.style.top = '';
+    windowEl.style.bottom = '';
+    document.body.style.overflow = '';
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncMobileViewportLayout);
+    window.visualViewport.addEventListener('scroll', syncMobileViewportLayout);
+  }
+  window.addEventListener('resize', () => {
+    if (!isOpen) return;
+    if (isMobileViewport()) {
+      document.body.style.overflow = 'hidden';
+      syncMobileViewportLayout();
+    } else {
+      resetMobileViewportLayout();
     }
+  });
 
-    function initChat() {
-      if (!hasStarted) {
-        hasStarted = true;
-        addBotMessage("Hi! I'm the Joelx Assistant. Ready to start your project?");
-        setTimeout(() => {
-          addBotMessage("First, what is your **Full Name**?");
-          chatState = 'NAME';
-          inputEl.focus();
-        }, 800);
-      } else {
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatReplyHtml(text) {
+    const escaped = escapeHtml(text);
+    return escaped
+      .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function addBotMessage(text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'flex items-end gap-2 max-w-[88%]';
+    msgDiv.innerHTML = `
+      <div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm overflow-hidden border border-white/10 bg-[#1a1a1a]">
+        <img src="/assert/chatboticon.png" alt="Christy" class="w-full h-full object-cover" />
+      </div>
+      <div class="bg-[#1a1a1a] border border-white/5 rounded-2xl rounded-bl-sm p-3 text-gray-200 leading-relaxed shadow-sm break-words">
+        ${formatReplyHtml(text)}
+      </div>
+    `;
+    messagesEl.appendChild(msgDiv);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function addUserMessage(text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'flex items-end gap-2 max-w-[85%] ml-auto justify-end';
+    msgDiv.innerHTML = `
+      <div class="bg-gradient-to-r from-[#2a2a2a] to-[#333333] border border-white/5 text-white rounded-2xl rounded-br-sm p-3 shadow-sm break-words">
+        ${escapeHtml(text)}
+      </div>
+    `;
+    messagesEl.appendChild(msgDiv);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function addTypingIndicator() {
+    const typingDiv = document.createElement('div');
+    typingDiv.id = 'christy-typing-indicator';
+    typingDiv.className = 'flex items-end gap-2 max-w-[85%]';
+    typingDiv.innerHTML = `
+      <div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 overflow-hidden border border-white/10 bg-[#1a1a1a]">
+        <img src="/assert/chatboticon.png" alt="Christy" class="w-full h-full object-cover" />
+      </div>
+      <div class="bg-[#1a1a1a] border border-white/5 rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-gray-400 text-xs italic">
+        Christy is typing...
+      </div>
+    `;
+    messagesEl.appendChild(typingDiv);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return typingDiv;
+  }
+
+  function initChat() {
+    if (!hasStarted) {
+      hasStarted = true;
+      const intro = "Hello! I'm **Christy** from the **JoelX Orbit** team. I can introduce you to our Web Development, Mobile App Development (Android, iOS, Flutter), Desktop Software, and Custom IT Services. How can I help you today?";
+      addBotMessage(intro);
+      chatHistory.push({ role: 'assistant', text: intro });
+    }
+    if (!isMobileViewport()) {
+      inputEl.focus();
+    }
+  }
+
+  function openChat() {
+    isOpen = true;
+    windowEl.classList.remove('hidden');
+    if (isMobileViewport()) {
+      document.body.style.overflow = 'hidden';
+      syncMobileViewportLayout();
+    }
+    setTimeout(() => {
+      windowEl.classList.remove('scale-0', 'opacity-0');
+      windowEl.classList.add('scale-100', 'opacity-100');
+      initChat();
+      syncMobileViewportLayout();
+    }, 10);
+  }
+
+  function closeChat() {
+    isOpen = false;
+    inputEl.blur();
+    windowEl.classList.remove('scale-100', 'opacity-100');
+    windowEl.classList.add('scale-0', 'opacity-0');
+    resetMobileViewportLayout();
+    setTimeout(() => windowEl.classList.add('hidden'), 200);
+  }
+
+  async function sendUserMessage(messageText) {
+    const cleanText = String(messageText || '').trim();
+    if (!cleanText || isSending) return;
+
+    isSending = true;
+    inputEl.disabled = true;
+    if (sendBtn) sendBtn.disabled = true;
+
+    addUserMessage(cleanText);
+    const typingEl = addTypingIndicator();
+
+    try {
+      const response = await fetch('/api/chatbot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: cleanText,
+          history: chatHistory.slice(-6)
+        })
+      });
+
+      const data = await response.json();
+      if (typingEl && typingEl.parentNode) typingEl.remove();
+
+      if (!response.ok || !data.success || !data.reply) {
+        throw new Error((data && data.error) || 'Failed to get response');
+      }
+
+      addBotMessage(data.reply);
+      chatHistory.push({ role: 'user', text: cleanText });
+      chatHistory.push({ role: 'assistant', text: data.reply });
+    } catch (err) {
+      if (typingEl && typingEl.parentNode) typingEl.remove();
+      addBotMessage("I'm having trouble connecting right now. You can explore our services at /services, request a quote at /quote, or reach us on WhatsApp at +91 88383 43971.");
+    } finally {
+      isSending = false;
+      inputEl.disabled = false;
+      if (sendBtn) sendBtn.disabled = false;
+      if (!isMobileViewport()) {
         inputEl.focus();
       }
+      messagesEl.scrollTop = messagesEl.scrollHeight;
     }
+  }
 
-    toggleBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      isOpen = !isOpen;
-      if (isOpen) {
-        windowEl.classList.remove('hidden');
-        setTimeout(() => {
-          windowEl.classList.remove('scale-0', 'opacity-0');
-          windowEl.classList.add('scale-100', 'opacity-100');
-          initChat();
-        }, 10);
-      } else {
-        closeChat();
-      }
-    });
+  inputEl.addEventListener('focus', () => {
+    setTimeout(() => {
+      syncMobileViewportLayout();
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }, 150);
+  });
 
+  toggleBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (isOpen) {
+      closeChat();
+    } else {
+      openChat();
+    }
+  });
+
+  if (closeBtn) {
     closeBtn.addEventListener('click', (e) => {
       e.preventDefault();
       closeChat();
     });
+  }
 
-    function closeChat() {
-      isOpen = false;
-      windowEl.classList.remove('scale-100', 'opacity-100');
-      windowEl.classList.add('scale-0', 'opacity-0');
-      setTimeout(() => windowEl.classList.add('hidden'), 300);
-    }
+  formEl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = inputEl.value.trim();
+    if (!val) return;
+    inputEl.value = '';
+    sendUserMessage(val);
+  });
 
-    formEl.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const val = inputEl.value.trim();
-      if (!val || chatState === 'DONE') return;
-
-      addUserMessage(val);
-      inputEl.value = '';
-
-      const nextDelay = 600;
-
-      if (chatState === 'NAME') {
-        formData.name = val;
-        chatState = 'EMAIL';
-        setTimeout(() => addBotMessage(`Nice to meet you, ${val}! What is your **Email Address**?`), nextDelay);
-      } 
-      else if (chatState === 'EMAIL') {
-        if (!val.includes('@') || !val.includes('.')) {
-          setTimeout(() => addBotMessage("That doesn't look like a valid email. Please enter a valid **Email Address**."), nextDelay);
-          return;
-        }
-        formData.email = val;
-        chatState = 'PHONE';
-        setTimeout(() => addBotMessage("Great! And your **Phone Number**?"), nextDelay);
-      } 
-      else if (chatState === 'PHONE') {
-        formData.phone = val;
-        chatState = 'ORG';
-        setTimeout(() => addBotMessage("Got it. What kind of **Organization** are you from? (e.g. Retail, Healthcare, Startup, Individual)"), nextDelay);
-      } 
-      else if (chatState === 'ORG') {
-        formData.orgType = val;
-        chatState = 'COMMENT';
-        setTimeout(() => addBotMessage("Lastly, briefly **describe what you need help with** or what project you want to build."), nextDelay);
-      } 
-      else if (chatState === 'COMMENT') {
-        formData.comment = val;
-        chatState = 'DONE';
-        inputEl.disabled = true;
-        inputEl.placeholder = "Sending...";
-        setTimeout(() => addBotMessage("Thanks! Sending your inquiry now... 🚀"), nextDelay);
-        
-        try {
-          const response = await fetch('/api/inquiries', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(formData)
-          });
-          
-          if (response.ok) {
-            setTimeout(() => addBotMessage("✅ All set! We have successfully received your project inquiry and will contact you shortly."), nextDelay + 1000);
-            inputEl.placeholder = "Chat finished";
-          } else {
-            throw new Error('Server returned an error');
-          }
-        } catch (err) {
-          console.error(err);
-          setTimeout(() => addBotMessage("❌ Oops, something went wrong while sending. Please try again later or use the regular form."), nextDelay + 1000);
-          inputEl.placeholder = "Error sending";
-        }
-      }
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const prompt = chip.getAttribute('data-prompt');
+      if (prompt) sendUserMessage(prompt);
     });
-
-  // Since this script is placed at the end of the HTML structure,
-  // the DOM elements are already available. We don't need to wait for DOMContentLoaded.
+  });
 })();
 </script>
